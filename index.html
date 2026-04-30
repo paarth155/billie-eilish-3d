@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BILLIE EILISH — Into The Void</title>
+    <meta name="description" content="An immersive 3D experience dedicated to Billie Eilish. Navigate through cinematic scenes exploring her world.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+    <!-- LOADER -->
+    <div id="loader">
+        <div class="loader-inner">
+            <div class="loader-text">
+                <span class="loader-letter" style="--i:0">B</span>
+                <span class="loader-letter" style="--i:1">I</span>
+                <span class="loader-letter" style="--i:2">L</span>
+                <span class="loader-letter" style="--i:3">L</span>
+                <span class="loader-letter" style="--i:4">I</span>
+                <span class="loader-letter" style="--i:5">E</span>
+            </div>
+            <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+            <div class="loader-sub">Entering the void...</div>
+        </div>
+    </div>
+
+    <!-- 3D CANVAS -->
+    <canvas id="three-canvas"></canvas>
+
+    <!-- CUSTOM CURSOR -->
+    <div id="cursor"><div class="cursor-dot"></div><div class="cursor-ring"></div></div>
+
+    <!-- SCENE NAVIGATION -->
+    <nav id="scene-nav">
+        <div class="nav-dots">
+            <button class="nav-dot active" data-scene="0" aria-label="Enter"><span class="dot-label">ENTER</span></button>
+            <button class="nav-dot" data-scene="1" aria-label="Billie"><span class="dot-label">BILLIE</span></button>
+            <button class="nav-dot" data-scene="2" aria-label="Sound"><span class="dot-label">SOUND</span></button>
+            <button class="nav-dot" data-scene="3" aria-label="Vision"><span class="dot-label">VISION</span></button>
+            <button class="nav-dot" data-scene="4" aria-label="Legacy"><span class="dot-label">LEGACY</span></button>
+        </div>
+    </nav>
+
+    <!-- SCENE COUNTER -->
+    <div id="scene-counter">
+        <span class="counter-current">01</span>
+        <span class="counter-sep">/</span>
+        <span class="counter-total">05</span>
+    </div>
+
+    <!-- HINT -->
+    <div id="nav-hint">
+        <div class="hint-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+                <path d="M12 5v14M5 12l7 7 7-7"/>
+            </svg>
+        </div>
+        <span>Scroll or use arrows to navigate</span>
+    </div>
+
+    <!-- ======= SCENES ======= -->
+
+    <!-- SCENE 0: PORTAL / ENTRY -->
+    <section class="scene active" id="scene-0">
+        <div class="scene-content scene-portal">
+            <div class="portal-title">
+                <div class="title-line"><span class="word-reveal">BILLIE</span></div>
+                <div class="title-line"><span class="word-reveal">EILISH</span></div>
+            </div>
+            <div class="portal-sub">
+                <span class="char-reveal">E N T E R &nbsp; T H E &nbsp; V O I D</span>
+            </div>
+            <button class="portal-enter" id="enter-btn">
+                <span class="enter-text">EXPLORE</span>
+                <span class="enter-ring"></span>
+            </button>
+        </div>
+    </section>
+
+    <!-- SCENE 1: ABOUT / ESSENCE -->
+    <section class="scene" id="scene-1">
+        <div class="scene-content scene-about">
+            <div class="about-floating-images">
+                <div class="float-img float-img-1" data-depth="0.3">
+                    <img src="billie_portrait.jpg" alt="Billie Eilish 2025 portrait">
+                </div>
+                <div class="float-img float-img-2" data-depth="0.5">
+                    <img src="billie_glenn.jpg" alt="Billie Eilish at iHeartRadio 2019">
+                </div>
+                <div class="float-img float-img-3" data-depth="0.15">
+                    <img src="billie_inglewood.png" alt="Billie Eilish performing in Inglewood 2024">
+                </div>
+            </div>
+            <div class="about-text-panel">
+                <div class="section-tag">01 — ESSENCE</div>
+                <h2 class="about-heading">
+                    <span class="line-mask"><span class="word-reveal">The voice</span></span>
+                    <span class="line-mask"><span class="word-reveal">of a</span></span>
+                    <span class="line-mask"><span class="word-reveal">generation.</span></span>
+                </h2>
+                <p class="about-body fade-up">
+                    Born December 18, 2001, in Los Angeles. Billie Eilish Pirate Baird O'Connell 
+                    uploaded "Ocean Eyes" to SoundCloud at 13 — and the world shifted. Her whispered 
+                    vocals, dark aesthetics, and unapologetic authenticity didn't just break rules — 
+                    they rewrote them entirely.
+                </p>
+                <div class="about-stats fade-up">
+                    <div class="stat-item">
+                        <span class="stat-num" data-count="9">0</span>
+                        <span class="stat-lbl">Grammys</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" data-count="2">0</span>
+                        <span class="stat-lbl">Oscars</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-num" data-count="150">0</span>
+                        <span class="stat-lbl">M+ Streams</span>
+                    </div>
+                </div>
+                <blockquote class="about-quote fade-up">
+                    "I'm gonna make what I want to make, and other people 
+                    are gonna like what they're gonna like."
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCENE 2: DISCOGRAPHY / SOUND -->
+    <section class="scene" id="scene-2">
+        <div class="scene-content scene-sound">
+            <div class="section-tag tag-center">02 — SOUND</div>
+            <h2 class="sound-heading">
+                <span class="line-mask"><span class="word-reveal">Albums that</span></span>
+                <span class="line-mask"><span class="word-reveal">defined an era.</span></span>
+            </h2>
+            <div class="album-orbit" id="album-orbit">
+                <div class="album-card" data-album="0">
+                    <div class="album-art">
+                        <img src="billie_pukkelpop.jpg" alt="When We All Fall Asleep">
+                        <div class="album-glow"></div>
+                    </div>
+                    <div class="album-info">
+                        <h3>WHEN WE ALL FALL ASLEEP, WHERE DO WE GO?</h3>
+                        <span class="album-year">2019</span>
+                        <p>Debut album. No. 1 Billboard 200. "Bad Guy" became a global anthem. Swept all 4 major Grammy categories.</p>
+                        <div class="album-tracks">
+                            <span>Bad Guy</span><span>Bury a Friend</span><span>When the Party's Over</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="album-card" data-album="1">
+                    <div class="album-art">
+                        <img src="billie_hihat.jpg" alt="Happier Than Ever">
+                        <div class="album-glow"></div>
+                    </div>
+                    <div class="album-info">
+                        <h3>HAPPIER THAN EVER</h3>
+                        <span class="album-year">2021</span>
+                        <p>A confessional masterpiece. 16 tracks of raw vulnerability. Bossa nova meets indie-rock crescendos.</p>
+                        <div class="album-tracks">
+                            <span>Happier Than Ever</span><span>NDA</span><span>Oxytocin</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="album-card" data-album="2">
+                    <div class="album-art">
+                        <img src="billie_inglewood.png" alt="Hit Me Hard and Soft">
+                        <div class="album-glow"></div>
+                    </div>
+                    <div class="album-info">
+                        <h3>HIT ME HARD AND SOFT</h3>
+                        <span class="album-year">2024</span>
+                        <p>Third album. Art-pop dreamscapes. "What Was I Made For?" earned her second Oscar. A sonic evolution.</p>
+                        <div class="album-tracks">
+                            <span>LUNCH</span><span>BIRDS OF A FEATHER</span><span>WILDFLOWER</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="album-nav">
+                <button class="album-prev" id="album-prev" aria-label="Previous album">←</button>
+                <div class="album-indicators">
+                    <span class="album-ind active"></span>
+                    <span class="album-ind"></span>
+                    <span class="album-ind"></span>
+                </div>
+                <button class="album-next" id="album-next" aria-label="Next album">→</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCENE 3: GALLERY / VISION -->
+    <section class="scene" id="scene-3">
+        <div class="scene-content scene-vision">
+            <div class="section-tag tag-center">03 — VISION</div>
+            <h2 class="vision-heading">
+                <span class="line-mask"><span class="word-reveal">Through</span></span>
+                <span class="line-mask"><span class="word-reveal">the lens.</span></span>
+            </h2>
+            <div class="vision-grid">
+                <div class="vision-item vi-1" data-tilt>
+                    <img src="billie_portrait.jpg" alt="Billie portrait">
+                    <div class="vi-overlay"><span>2025</span></div>
+                </div>
+                <div class="vision-item vi-2" data-tilt>
+                    <img src="billie_glenn.jpg" alt="Billie Eilish 2019 portrait">
+                    <div class="vi-overlay"><span>PUKKELPOP 2019</span></div>
+                </div>
+                <div class="vision-item vi-3" data-tilt>
+                    <img src="billie_hihat.jpg" alt="Billie at Hi Hat">
+                    <div class="vi-overlay"><span>THE HI HAT 2017</span></div>
+                </div>
+                <div class="vision-item vi-4" data-tilt>
+                    <img src="billie_pukkelpop.jpg" alt="Billie at Pukkelpop 2019">
+                    <div class="vi-overlay"><span>LIVE</span></div>
+                </div>
+                <div class="vision-item vi-5" data-tilt>
+                    <img src="billie_inglewood.png" alt="Billie performing Inglewood 2024">
+                    <div class="vi-overlay"><span>ON STAGE</span></div>
+                </div>
+            </div>
+        </div>
+        <!-- FULLSCREEN IMAGE VIEWER -->
+        <div id="image-viewer" class="image-viewer">
+            <button class="viewer-close" id="viewer-close" aria-label="Close">✕</button>
+            <img id="viewer-img" src="" alt="">
+        </div>
+    </section>
+
+    <!-- SCENE 4: TIMELINE / LEGACY -->
+    <section class="scene" id="scene-4">
+        <div class="scene-content scene-legacy">
+            <div class="section-tag tag-center">04 — LEGACY</div>
+            <h2 class="legacy-heading">
+                <span class="line-mask"><span class="word-reveal">The</span></span>
+                <span class="line-mask"><span class="word-reveal">journey.</span></span>
+            </h2>
+            <div class="timeline-3d" id="timeline-3d">
+                <div class="tl-event" data-year="2001">
+                    <div class="tl-marker"></div>
+                    <div class="tl-card">
+                        <span class="tl-year">2001</span>
+                        <h3>Born in Los Angeles</h3>
+                        <p>Billie Eilish Pirate Baird O'Connell enters the world. Raised in Highland Park by a family of musicians and actors.</p>
+                    </div>
+                </div>
+                <div class="tl-event" data-year="2015">
+                    <div class="tl-marker"></div>
+                    <div class="tl-card">
+                        <span class="tl-year">2015</span>
+                        <h3>Ocean Eyes</h3>
+                        <p>At 13, uploads "Ocean Eyes" to SoundCloud. Written and produced by brother FINNEAS. Goes viral overnight.</p>
+                    </div>
+                </div>
+                <div class="tl-event" data-year="2019">
+                    <div class="tl-marker"></div>
+                    <div class="tl-card">
+                        <span class="tl-year">2019</span>
+                        <h3>Global Phenomenon</h3>
+                        <p>Debut album hits No. 1. "Bad Guy" dethrones "Old Town Road." Youngest artist to sweep all 4 major Grammys.</p>
+                    </div>
+                </div>
+                <div class="tl-event" data-year="2021">
+                    <div class="tl-marker"></div>
+                    <div class="tl-card">
+                        <span class="tl-year">2021</span>
+                        <h3>Happier Than Ever</h3>
+                        <p>Second album debuts at No. 1 in 25 countries. "No Time to Die" wins the Academy Award. Headline Glastonbury.</p>
+                    </div>
+                </div>
+                <div class="tl-event" data-year="2024">
+                    <div class="tl-marker"></div>
+                    <div class="tl-card">
+                        <span class="tl-year">2024</span>
+                        <h3>Hit Me Hard and Soft</h3>
+                        <p>Third album. "What Was I Made For?" wins second Oscar. Tours arenas worldwide. Continues redefining pop.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="legacy-footer">
+                <p class="legacy-quote">"Everything I ever wanted."</p>
+                <div class="legacy-socials">
+                    <a href="https://instagram.com/billieeilish" target="_blank" class="social-link" aria-label="Instagram">IG</a>
+                    <a href="https://twitter.com/billieeilish" target="_blank" class="social-link" aria-label="Twitter">X</a>
+                    <a href="https://youtube.com/billieeilish" target="_blank" class="social-link" aria-label="YouTube">YT</a>
+                    <a href="https://open.spotify.com/artist/6qqNVTkY8uBg9cP3Jd7DAH" target="_blank" class="social-link" aria-label="Spotify">SP</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
